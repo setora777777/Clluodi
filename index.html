@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUDI | Premium Soatlar Do'koni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-cloud"></i>
+            CLOUDI<span>.</span>
+        </a>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <!-- Har bir sahifaning navbar qismiga qo'shing -->
+        <!-- Har bir sahifaning navbar qismiga qo'shing (soatlaPege.html, xizmatlarPage.html, index.html) -->
+<nav id="navMenu">
+    <ul>
+        <li><a href="index.html">Bosh Sahifa</a></li>
+        <li><a href="soatlaPege.html" class="active">Soatlar</a></li>
+        <li><a href="xizmatlarPage.html">Xizmatlar</a></li>
+        <!-- Yangi admin link -->
+        <li><a href="admin-login.html" class="admin-link">
+            <i class="fas fa-user-shield"></i> kirish
+        </a></li>
+    </ul>
+</nav>
+
+        <div class="header-right">
+            <div class="search-cart">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Vaqtingiz <span>Bulutdek</span> Yengil O'tsin</h1>
+            <p>Cloudi do'konida siz uchun eng zamonaviy smart-soatlardan tortib, klassik premium soatlargacha bo'lgan
+                keng assortiment mavjud. Har bir soniyangiz qadrli.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" id="viewCollections">Kollektsiyalarni Ko'rish</button>
+                <button class="btn btn-secondary" id="viewStore">Do'konni Ko'rish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <div class="section-title">
+            <h2>Premium Kollektsiyalar</h2>
+            <p>Har bir lahzangizga mos keladigan noyob soatlar dunyosi</p>
+        </div>
+
+        <div class="collection-grid" id="collectionGrid">
+            <!-- Collectionlar JavaScript orqali yuklanadi -->
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="featured">
+        <div class="section-title">
+            <h2>Xususiyatlar</h2>
+            <p>Texnologiya va uslubning mukammal uyg'unligi</p>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+            <!-- Featured items JavaScript orqali yuklanadi -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-img">
+            <img src="https://www.hublot.com/sites/default/files/styles/global_medium_desktop_1x/public/2026-01/BBO-2025---431.OM-oPTIMIZE_0.jpg?itok=wvidIIYx"
+                alt="Cloudi Do'koni" loading="lazy">
+        </div>
+
+        <div class="about-content">
+            <h2>Cloudi - Vaqtingizning Yangi Qadri</h2>
+            <p>2018 yilda asos solingan Cloudi kompaniyasi O'zbekistonda premium soatlar bozorining yetakchi
+                o'yinchisiga aylandi. Bizning maqsadimiz - har bir mijozga o'ziga xos va qimmatbaho vaqtni taqdim etish.
+            </p>
+            <p>Bizning do'konimizda siz nafaqat soat sotib olasiz, balki uning orqasidagi tarix, hunarmandchilik va
+                texnologiyani ham his qilasiz.</p>
+            <button class="btn btn-primary" id="aboutBtn">Biz Haqimizda Ko'proq</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>CLOUDI</h3>
+                <p>Vaqtingizning eng yaxshi sherigi. Premium soatlar va smart-soatlar do'koni.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Tez O'tish</h3>
+                <ul>
+                    <li><a href="#home">Bosh Sahifa</a></li>
+                    <li><a href="#collections">Kollektsiyalar</a></li>
+                    <li><a href="#featured">Smart Soatlar</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                    <li><a href="#about">Biz Haqimizda</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Xizmatlar</h3>
+                <ul>
+                    <li><a href="#">Soat Ta'mirlash</a></li>
+                    <li><a href="#">Batareya Almashtirish</a></li>
+                    <li><a href="#">Shaxsiylashtirish</a></li>
+                    <li><a href="#">Kafolat Xizmati</a></li>
+                    <li><a href="#">Yetkazib Berish</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter">
+                <h3>Yangiliklar</h3>
+                <p>Yangi kollektsiyalar va chegirmalar haqida birinchi bo'lib xabardor bo'ling</p>
+                <form id="subscribeForm">
+                    <input type="email" placeholder="Elektron pochta" required id="emailInput">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear">2023</span> CLOUDI Soatlar Do'koni. Barcha huquqlar himoyalangan.</p>
+            <p>Toshkent shahri, Yunusobod tumani, 23-uy | Tel: +998 90 123 45 67</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal (CSS bilan yashiringan) -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Savat</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody">
+                <!-- Savatdagi mahsulotlar bu yerda ko'rsatiladi -->
+            </div>
+            <div class="cart-modal-footer">
+                <div class="cart-total">
+                    <span>Jami:</span>
+                    <span class="total-price">$0</span>
+                </div>
+                <button class="btn btn-primary" id="checkoutBtn">Buyurtma Berish</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CLOUDI Soatlar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header style="position: relative;">
+        <a href="index.html" class="logo">
+            <i class="fas fa-cloud"></i>
+            CLOUDI<span>.</span>
+        </a>
+        
+        <div style="position: absolute; left: 50%; transform: translateX(-50%);">
+            <h2 style="color: white; font-size: 1.5rem;">Admin Panel</h2>
+        </div>
+        
+        <div class="header-right">
+            <div class="search-cart">
+                <button class="logout-btn" id="logoutBtn" style="background: #ff4757; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; margin-left: 15px;">
+                    <i class="fas fa-sign-out-alt"></i> Chiqish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy Kontent -->
+    <div class="main-content">
+        <!-- Login muvaffaqiyati xabari -->
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <span>Muvaffaqiyatli kirildi! Yangi soat qo'shishingiz mumkin.</span>
+            <button onclick="hideSuccessMessage()">&times;</button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-crown"></i> CLOUDI Admin Panel</h1>
+            <p>Barcha soatlarni boshqarish va yangi soatlar qo'shish paneli</p>
+        </div>
+
+        <!-- Yangi Rasm Qo'shish Bo'limi -->
+        <div class="upload-section">
+            <div class="section-title" style="text-align: center; margin: 2rem 0;">
+                <h2><i class="fas fa-plus-circle"></i> Yangi Soat Qo'shish</h2>
+                <p>Quyidagi forma orqali yangi soatni bazaga qo'shing</p>
+            </div>
+
+            <div class="product-form">
+                <form id="addProductForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productTitle">Soat Nomi *</label>
+                            <input type="text" id="productTitle" placeholder="Masalan: UNICO WINTER TITANIUM CERAMIC" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Kategoriya *</label>
+                            <select id="productCategory" required>
+                                <option value="">Tanlang</option>
+                                <option value="luxury">Luxury</option>
+                                <option value="sport">Sport</option>
+                                <option value="classic">Classic</option>
+                                <option value="smart">Smart</option>
+                                <option value="discount">Chegirma</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Tavsif *</label>
+                        <textarea id="productDescription" placeholder="Soat haqida batafsil ma'lumot..." rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Asl Narxi ($) *</label>
+                            <input type="number" id="productPrice" placeholder="299.99" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productDiscount">Chegirmali Narxi ($)</label>
+                            <input type="number" id="productDiscount" placeholder="249.99" min="0" step="0.01">
+                            <small style="color: #888; font-size: 0.8rem;">Agar chegirma bo'lmasa, bo'sh qoldiring</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productImage">Rasm URL *</label>
+                            <input type="url" id="productImage" placeholder="https://example.com/soat-rasmi.jpg" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBadge">Badge *</label>
+                            <select id="productBadge" required>
+                                <option value="">Tanlang</option>
+                                <option value="badge-new">Yangi</option>
+                                <option value="badge-sale">Chegirma</option>
+                                <option value="badge-premium">Premium</option>
+                                <option value="badge-exclusive">Eksklyuziv</option>
+                                <option value="badge-limited">Limited</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productBadgeText">Badge Matni *</label>
+                            <input type="text" id="productBadgeText" placeholder="Masalan: Yangi, Chegirma 20%" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Xususiyatlar (vergul bilan ajrating)</label>
+                            <input type="text" id="productFeatures" placeholder="GPS kuzatuv, Suvga chidamli, Bluetooth">
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Soatni Qo'shish
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-eraser"></i> Tozalash
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Barcha Soatlar Bo'limi -->
+        <div class="page-header">
+            <h1><i class="fas fa-list"></i> Barcha Soatlar</h1>
+            <p>Jami: <span id="totalProducts">0</span> ta soat mavjud</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-star"></i> Barchasi
+                </button>
+                <button class="filter-btn" data-filter="luxury">
+                    <i class="fas fa-gem"></i> Luxury
+                </button>
+                <button class="filter-btn" data-filter="sport">
+                    <i class="fas fa-running"></i> Sport
+                </button>
+                <button class="filter-btn" data-filter="classic">
+                    <i class="fas fa-crown"></i> Classic
+                </button>
+                <button class="filter-btn" data-filter="smart">
+                    <i class="fas fa-mobile-alt"></i> Smart
+                </button>
+                <button class="filter-btn" data-filter="discount">
+                    <i class="fas fa-tag"></i> Chegirma
+                </button>
+            </div>
+        </div>
+
+        <!-- Watches Grid -->
+        <div class="watches-grid" id="watchesGrid">
+            <!-- Watches will be loaded by JavaScript -->
+        </div>
+
+        <!-- Loading -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <style>
+        /* Admin panel uchun qo'shimcha stillar */
+        .success-message {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin: 1rem auto;
+            max-width: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-message button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .success-message button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .upload-section {
+            background: rgba(26, 58, 95, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid rgba(0, 180, 216, 0.3);
+        }
+
+        .product-form {
+            background: rgba(10, 26, 45, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00b4d8;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #00b4d8;
+            color: #0a1a2d;
+        }
+
+        .btn-primary:hover {
+            background: #0093b0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ccc;
+            border: 2px solid #ccc;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #ff3838;
+        }
+
+        /* Watch cardlar uchun admin elementlari */
+        .watch-card {
+            position: relative;
+        }
+
+        .admin-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            display: flex;
+            gap: 5px;
+        }
+
+        .admin-badge {
+            background: #00b4d8;
+            color: #0a1a2d;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+    </style>
+
+    <script>
+        // Login tekshirish
+        if (!localStorage.getItem('cloudi_admin_logged_in')) {
+            window.location.href = 'admin-login.html';
+        }
+
+        // Soatlarning asosiy ma'lumotlari (soatlaPege.html dagi)
+        let watchData = [
+            {
+                id: 1,
+                title: "UNICO WINTER TITANIUM CERAMIC",
+                description: "Eng so'nggi texnologiyalar bilan jihozlangan aqlli soat. Sog'liqni kuzatish, GPS, suvga chidamlilik va 7 kunlik batareya quvvati.",
+                category: "smart",
+                price: 299.99,
+                discountPrice: null,
+                badge: "badge-new",
+                badgeText: "Yangi",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2025-11/big-bang-unico-winter-25-42-mm-441.NH_.429B.VR-soldier-shot.png?itok=fI3ZPFH4",
+                specs: [
+                    { icon: "fas fa-bluetooth", label: "Bluetooth 5.2" },
+                    { icon: "fas fa-heartbeat", label: "Yurak urishi" },
+                    { icon: "fas fa-water", label: "50m suvga chidamli" },
+                    { icon: "fas fa-battery-full", label: "7 kunlik quvvat" }
+                ],
+                features: ["AMOLED displey", "GPS kuzatuv", "Uyqu monitoringi", "Ovozli yordamchi"]
+            },
+            {
+                id: 2,
+                title: "UNICO ALL BLACK CALAVERA",
+                description: "Oltin qoplama va olmos bilan bezatilgan eksklyuziv kolleksiya soati. Har qanday tantanali tadbir uchun ideal.",
+                category: "luxury",
+                price: 249.99,
+                discountPrice: 199.99,
+                badge: "badge-sale",
+                badgeText: "Chegirma 20%",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2025-10/Big-Bang-Unico-Calavera-All-Black-42-mm-Soldier.png?itok=MU9DdecY",
+                specs: [
+                    { icon: "fas fa-gem", label: "24K Gold" },
+                    { icon: "fas fa-diamond", label: "12 olmos" },
+                    { icon: "fas fa-clock", label: "Avtomatik mexanizm" },
+                    { icon: "fas fa-shield-alt", label: "5 yil kafolat" }
+                ],
+                features: ["Qo'lda yasalgan", "Cheklangan nashr", "Shaxsiy quti", "Sertifikat"]
+            },
+            {
+                id: 3,
+                title: "UNICO WATER BLUE SAPPHIRE",
+                description: "Professional sportchilar uchun mo'ljallangan. Titan korpusi, 200m suvga chidamlilik va sport rejimlari.",
+                category: "sport",
+                price: 499.99,
+                discountPrice: 399.99,
+                badge: "badge-premium",
+                badgeText: "Premium",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2025-03/Big-Bang-Unico-Water-Blue-Sapphire-44-mm-Soldier.png?itok=rxwmzHs-",
+                specs: [
+                    { icon: "fas fa-dumbbell", label: "Sport rejimlari" },
+                    { icon: "fas fa-water", label: "200m suvga chidamli" },
+                    { icon: "fas fa-bolt", label: "Titan korpusi" },
+                    { icon: "fas fa-sun", label: "Quyosh energiyasi" }
+                ],
+                features: ["GPS kuzatuv", "Nabz monitoringi", "Kaloriya hisobi", "Sport tahlili"]
+            },
+            {
+                id: 4,
+                title: "UNICO NOVAK DJOKOVIC",
+                description: "An'anaviy dizayn va zamonaviy texnologiyaning mukammal uyg'unligi. Biznes uchrashuvlari uchun ideal.",
+                category: "classic",
+                price: 899.99,
+                discountPrice: null,
+                badge: "badge-exclusive",
+                badgeText: "Eksklyuziv",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2024-07/big-bang-unico-Novak-Djokovic-42-mm-soldier_0.png?itok=QnHjiq6V",
+                specs: [
+                    { icon: "fas fa-hand-sparkles", label: "Qo'lda yasalgan" },
+                    { icon: "fas fa-cog", label: "Murakkab mexanizm" },
+                    { icon: "fas fa-calendar-alt", label: "Taqvim ko'rsatkichi" },
+                    { icon: "fas fa-history", label: "72 soat quvvat" }
+                ],
+                features: ["Sapfir shisha", "Charm kamar", "Moon phase", "Chronograf"]
+            },
+            {
+                id: 5,
+                title: "Smart Fitness Pro",
+                description: "Fitness va sog'liq uchun maxsus ishlangan smart-soat. 100+ sport rejimlari va real-time monitoring.",
+                category: "smart",
+                price: 349.99,
+                discountPrice: 279.99,
+                badge: "badge-limited",
+                badgeText: "Limited",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2024-09/spirit-of-big-bang-tourbillon-sorai-42-mm-soldier_0.png?itok=Z1ayu4nq",
+                specs: [
+                    { icon: "fas fa-running", label: "100+ sport rejimi" },
+                    { icon: "fas fa-heart", label: "EKG monitoring" },
+                    { icon: "fas fa-map-marker-alt", label: "GLONASS GPS" },
+                    { icon: "fas fa-battery-full", label: "10 kunlik quvvat" }
+                ],
+                features: ["Stress monitoringi", "Uyqu tahlili", "Ovqatlanish rejasi", "Sport maslahatchi"]
+            },
+            {
+                id: 6,
+                title: "UNICO YELLOW MAGIC",
+                description: "Professional g'avvoslar uchun maxsus ishlangan. 500 metr chuqurlikda ishlash qobiliyati va g'ayritabiiy sharoitlarga chidamlilik.",
+                category: "sport",
+                price: 1299.99,
+                discountPrice: 999.99,
+                badge: "badge-premium",
+                badgeText: "Professional",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2024-06/Big-Bang-Unico-Yellow-Magic.png?itok=VKpD2CL8",
+                specs: [
+                    { icon: "fas fa-water", label: "500m suvga chidamli" },
+                    { icon: "fas fa-temperature-high", label: "Ekstremal harorat" },
+                    { icon: "fas fa-compress-arrows-alt", label: "Bosim o'lchagich" },
+                    { icon: "fas fa-shield-alt", label: "10 yil kafolat" }
+                ],
+                features: ["Xe klapan", "Aylanish bezi", "Luminescent soatlar", "Diver kalendar"]
+            },
+            {
+                id: 7,
+                title: "Business Elegance",
+                description: "Zamonaviy biznes rahbarlari uchun mo'ljallangan. Nozik dizayn, boy funktsiyalar va yuqori aniqlik.",
+                category: "classic",
+                price: 1599.99,
+                discountPrice: null,
+                badge: "badge-exclusive",
+                badgeText: "Executive",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2025-03/hublot-big-bang-20-titanium-ceramic-431.NM_.1337.RX_.png?itok=Cfnz0Qzs",
+                specs: [
+                    { icon: "fas fa-briefcase", label: "Biznes rejimlari" },
+                    { icon: "fas fa-globe", label: "Dunyoviy vaqt" },
+                    { icon: "fas fa-moon", label: "Moon phase" },
+                    { icon: "fas fa-bell", label: "Tadbirlar eslatmasi" }
+                ],
+                features: ["Platina korpus", "Sapfir shisha", "Perpetual calendar", "Tourbillon"]
+            },
+            {
+                id: 8,
+                title: "ORIGINAL YELLOW GOLD",
+                description: "Arzon va samarali smart-soat. Asosiy sog'liq funktsiyalari, kundalik faollik kuzatuv va uzun quvvat muddati.",
+                category: "smart",
+                price: 149.99,
+                discountPrice: 119.99,
+                badge: "badge-sale",
+                badgeText: "Best Value",
+                image: "https://www.hublot.com/sites/default/files/styles/watch_item_desktop_1x_scale_no_crop_600_6000_/public/2023-01/542.VX_.1270.RX_.MDM-classic-fusion-original-yellow-gold-42-mm.png?itok=KxY_8DYT",
+                specs: [
+                    { icon: "fas fa-walking", label: "Faollik kuzatuv" },
+                    { icon: "fas fa-moon", label: "Uyqu monitoringi" },
+                    { icon: "fas fa-mobile-alt", label: "Smart bildirishnoma" },
+                    { icon: "fas fa-battery-full", label: "14 kunlik quvvat" }
+                ],
+                features: ["Yengil va qulay", "Rangli displey", "Suvga chidamli", "Mobil ilova"]
+            }
+        ];
+
+        // LocalStorage'dan qo'shimcha soatlarni olish
+        const savedWatches = JSON.parse(localStorage.getItem('cloudi_admin_watches')) || [];
+        watchData = [...watchData, ...savedWatches];
+
+        // DOM elementlari
+        const watchesGrid = document.getElementById('watchesGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const loader = document.getElementById('loader');
+        const totalProducts = document.getElementById('totalProducts');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const addProductForm = document.getElementById('addProductForm');
+
+        let currentFilter = 'all';
+
+        // Sahifani boshlash
+        function init() {
+            renderWatches();
+            updateStats();
+            setupEventListeners();
+            
+            // Muvaffaqiyatli kirish xabarini ko'rsatish
+            showSuccessMessage();
+        }
+
+        // Muvaffaqiyatli kirish xabarini ko'rsatish
+        function showSuccessMessage() {
+            const loginTime = localStorage.getItem('cloudi_admin_login_time');
+            if (loginTime) {
+                const time = new Date(loginTime).toLocaleTimeString('uz-UZ');
+                const successMsg = document.getElementById('successMessage');
+                if (successMsg) {
+                    successMsg.querySelector('span').textContent = 
+                        `Muvaffaqiyatli kirildi! (${time}). Yangi soat qo'shishingiz mumkin.`;
+                    successMsg.style.display = 'flex';
+                }
+            }
+        }
+
+        function hideSuccessMessage() {
+            const successMsg = document.getElementById('successMessage');
+            if (successMsg) {
+                successMsg.style.display = 'none';
+            }
+        }
+
+        // Statistikani yangilash
+        function updateStats() {
+            totalProducts.textContent = watchData.length;
+        }
+
+        // Soatlarni render qilish
+        function renderWatches() {
+            watchesGrid.innerHTML = '';
+            
+            loader.classList.add('active');
+            
+            setTimeout(() => {
+                const filteredWatches = currentFilter === 'all' 
+                    ? watchData 
+                    : watchData.filter(watch => watch.category === currentFilter);
+                
+                if (filteredWatches.length === 0) {
+                    watchesGrid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <i class="fas fa-clock"></i>
+                            <h3>Hozircha soatlar mavjud emas</h3>
+                            <p>"${currentFilter}" kategoriyasida hozircha soatlar yo'q</p>
+                        </div>
+                    `;
+                } else {
+                    filteredWatches.forEach(watch => {
+                        const watchCard = createWatchCard(watch);
+                        watchesGrid.appendChild(watchCard);
+                    });
+                }
+                
+                loader.classList.remove('active');
+            }, 500);
+        }
+
+        // Watch card yaratish
+        function createWatchCard(watch) {
+            const card = document.createElement('div');
+            card.className = 'watch-card';
+            card.dataset.category = watch.category;
+            card.dataset.id = watch.id;
+            
+            const priceDisplay = watch.discountPrice 
+                ? `<div class="price">$${watch.discountPrice}</div>
+                   <div class="old-price">$${watch.price}</div>`
+                : `<div class="price">$${watch.price}</div>`;
+            
+            const specsHTML = watch.specs.map(spec => `
+                <div class="spec-item">
+                    <i class="${spec.icon}"></i>
+                    <span>${spec.label}</span>
+                </div>
+            `).join('');
+            
+            const featuresHTML = watch.features ? watch.features.map(feature => 
+                `<li><i class="fas fa-check"></i> ${feature}</li>`
+            ).join('') : '';
+            
+            card.innerHTML = `
+                <div class="card-badge ${watch.badge}">${watch.badgeText}</div>
+                
+                <div class="admin-actions">
+                    <span class="admin-badge">ID: ${watch.id}</span>
+                    <button class="delete-btn" onclick="deleteWatch(${watch.id})">
+                        <i class="fas fa-trash"></i> O'chirish
+                    </button>
+                </div>
+                
+                <div class="card-image">
+                    <img src="${watch.image}" alt="${watch.title}" loading="lazy">
+                    <div class="image-overlay"></div>
+                </div>
+                
+                <div class="card-content">
+                    <h3 class="card-title">
+                        <i class="fas fa-clock"></i> ${watch.title}
+                    </h3>
+                    
+                    <p class="card-description">${watch.description}</p>
+                    
+                    <div class="card-specs">
+                        ${specsHTML}
+                    </div>
+                    
+                    ${featuresHTML ? `
+                    <div style="margin: 1rem 0; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 5px;">
+                        <strong>Xususiyatlar:</strong>
+                        <ul style="color: var(--gray-color); padding-left: 20px; margin-top: 0.5rem;">
+                            ${featuresHTML}
+                        </ul>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="card-footer">
+                        <div class="card-price">
+                            ${priceDisplay}
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="card-btn btn-details" onclick="viewWatch(${watch.id})">
+                                <i class="fas fa-eye"></i> Ko'rish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Soatni ko'rish
+        function viewWatch(watchId) {
+            const watch = watchData.find(w => w.id === watchId);
+            if (!watch) return;
+            
+            alert(`Soat: ${watch.title}\nKategoriya: ${watch.category}\nNarxi: $${watch.price}\nTavsif: ${watch.description}`);
+        }
+
+        // Soatni o'chirish
+        function deleteWatch(watchId) {
+            if (confirm('Bu soatni rostdan ham o\'chirmoqchimisiz?')) {
+                // O'chirilgan soatni qayd qilish
+                const deletedWatch = watchData.find(w => w.id === watchId);
+                
+                // Asosiy ro'yxatdan o'chirish
+                watchData = watchData.filter(w => w.id !== watchId);
+                
+                // Yangi ro'yxatni LocalStorage'ga saqlash
+                const adminWatches = watchData.filter(w => w.id > 8); // ID > 8 bo'lganlar admin qo'shgan soatlar
+                localStorage.setItem('cloudi_admin_watches', JSON.stringify(adminWatches));
+                
+                // Sahifani yangilash
+                renderWatches();
+                updateStats();
+                
+                // Xabar ko'rsatish
+                showNotification(`"${deletedWatch.title}" soati o'chirildi`, 'success');
+            }
+        }
+
+        // Yangi soat qo'shish formasi
+        addProductForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('productTitle').value;
+            const description = document.getElementById('productDescription').value;
+            const category = document.getElementById('productCategory').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const discountPriceInput = document.getElementById('productDiscount').value;
+            const discountPrice = discountPriceInput ? parseFloat(discountPriceInput) : null;
+            const image = document.getElementById('productImage').value;
+            const badge = document.getElementById('productBadge').value;
+            const badgeText = document.getElementById('productBadgeText').value;
+            const featuresInput = document.getElementById('productFeatures').value;
+            
+            // Yangi soat yaratish
+            const newWatch = {
+                id: Date.now(), // Unique ID
+                title: title,
+                description: description,
+                category: category,
+                price: price,
+                discountPrice: discountPrice,
+                badge: badge,
+                badgeText: badgeText,
+                image: image,
+                specs: [
+                    { icon: "fas fa-gem", label: "Premium" },
+                    { icon: "fas fa-shield-alt", label: "1 yil kafolat" },
+                    { icon: "fas fa-water", label: "Suvga chidamli" },
+                    { icon: "fas fa-battery-full", label: "Uzoq quvvat" }
+                ],
+                features: featuresInput ? featuresInput.split(',').map(f => f.trim()) : ["Yangi qo'shilgan"]
+            };
+            
+            // Ro'yxatga qo'shish
+            watchData.push(newWatch);
+            
+            // Admin qo'shgan soatlarni saqlash
+            const adminWatches = JSON.parse(localStorage.getItem('cloudi_admin_watches')) || [];
+            adminWatches.push(newWatch);
+            localStorage.setItem('cloudi_admin_watches', JSON.stringify(adminWatches));
+            
+            // Sahifani yangilash
+            renderWatches();
+            updateStats();
+            
+            // Formani tozalash
+            addProductForm.reset();
+            
+            // Xabar ko'rsatish
+            showNotification(`"${title}" soati muvaffaqiyatli qo'shildi!`, 'success');
+            
+            // Yangi soatga scroll qilish
+            setTimeout(() => {
+                const newCard = document.querySelector(`[data-id="${newWatch.id}"]`);
+                if (newCard) {
+                    newCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    newCard.style.animation = 'pulse 2s';
+                }
+            }, 500);
+        });
+
+        // Filter tugmalari
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderWatches();
+            });
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('Admin paneldan chiqmoqchimisiz?')) {
+                localStorage.removeItem('cloudi_admin_logged_in');
+                localStorage.removeItem('cloudi_admin_login_time');
+                window.location.href = 'admin-login.html';
+            }
+        });
+
+        // Xabar ko'rsatish funksiyasi
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#4CAF50' : '#ff4757'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                transform: translateY(100px);
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(0)';
+                notification.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(100px)';
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Pulse animatsiyasi
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7); }
+                70% { box-shadow: 0 0 0 20px rgba(0, 180, 216, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Event listenerlarni o'rnatish
+        function setupEventListeners() {
+            // Rasm URL tekshirish
+            const imageInput = document.getElementById('productImage');
+            imageInput.addEventListener('blur', function() {
+                if (this.value && !this.value.startsWith('http')) {
+                    alert('Iltimos, to\'g\'ri rasm URL manzilini kiriting (http yoki https bilan boshlanishi kerak)');
+                    this.focus();
+                }
+            });
+        }
+
+        // Sahifani yuklash
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
